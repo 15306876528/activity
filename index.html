@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>活动招募 | “木兰花开·护她平安”</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9f7f3 0%, #f0ede8 100%);
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Noto Sans', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.5;
+            color: #1e2a2e;
+            padding: 0.75rem;
+            min-height: 100vh;
+        }
+
+        .recruit-card {
+            max-width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-poster {
+            width: 100%;
+            background: #2c3e2f;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-poster img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .poster-fallback {
+            width: 100%;
+            background: linear-gradient(115deg, #1f4f2b, #2d6a4f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            color: white;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .content-area {
+            padding: 1.4rem 1.2rem 1.8rem;
+        }
+
+        .event-title {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1f4037, #2b5e3b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.75rem;
+            position: relative;
+            display: inline-block;
+            line-height: 1.3;
+        }
+
+        .event-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 52px;
+            height: 3.5px;
+            background: #e9b35f;
+            border-radius: 4px;
+        }
+
+        .intro-section {
+            margin: 1.4rem 0 1.5rem;
+        }
+
+        .intro-text {
+            font-size: 0.95rem;
+            color: #2d3e40;
+            background: rgba(254, 250, 240, 0.85);
+            backdrop-filter: blur(2px);
+            padding: 1.2rem;
+            border-radius: 1.2rem;
+            border: 1px solid rgba(233, 179, 95, 0.4);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            line-height: 1.55;
+        }
+
+        .intro-text p {
+            margin-bottom: 0.75rem;
+        }
+
+        .intro-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-row {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(8px);
+            border-radius: 1rem;
+            padding: 0.7rem 0.9rem;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(233, 179, 95, 0.5);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .info-line {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-line:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            font-weight: 800;
+            font-size: 1rem;
+            color: #bf6f00;
+            background: rgba(233, 179, 95, 0.2);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .info-value {
+            font-weight: 500;
+            font-size: 1rem;
+            color: #2d4a2c;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .highlight {
+            font-weight: 600;
+            color: #bf6f00;
+            background: rgba(233, 179, 95, 0.2);
+            padding: 0.1rem 0.25rem;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(4px);
+            border-radius: 1.2rem;
+            padding: 0.9rem 0.3rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(233, 179, 95, 0.45);
+            transition: all 0.2s ease;
+        }
+
+        .feature-item:active {
+            transform: scale(0.97);
+            background-color: #fef9ef;
+        }
+
+        .feature-emoji {
+            font-size: 1.8rem;
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+
+        .feature-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #2d4a2c;
+            margin-bottom: 4px;
+        }
+
+        .feature-item small {
+            font-size: 0.68rem;
+            color: #7f8d78;
+            display: block;
+            line-height: 1.3;
+        }
+
+        .button-wrapper {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .btn-register {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #f5a623 0%, #e07a1a 100%);
+            border: none;
+            padding: 0.9rem 1.8rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff !important;
+            text-decoration: none;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(232, 137, 26, 0.4);
+            transition: all 0.2s ease;
+            letter-spacing: 1px;
+            width: 85%;
+            max-width: 280px;
+        }
+
+        .btn-register span,
+        .btn-register .btn-icon {
+            color: white;
+        }
+
+        .btn-register:active {
+            transform: scale(0.96);
+            background: linear-gradient(135deg, #e07a1a 0%, #c96b10 100%);
+        }
+
+        .btn-icon {
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-register:active .btn-icon {
+            transform: translateX(4px);
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #8f9a8c;
+            margin-top: 1.5rem;
+            border-top: 1px solid #ece6dc;
+            padding-top: 1rem;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 0.6rem;
+            }
+            .content-area {
+                padding: 1.2rem 1rem 1.5rem;
+            }
+            .event-title {
+                font-size: 1.45rem;
+            }
+            .info-label {
+                font-size: 0.9rem;
+                padding: 0.15rem 0.5rem;
+            }
+            .info-value {
+                font-size: 0.92rem;
+            }
+            .feature-emoji {
+                font-size: 1.6rem;
+            }
+            .btn-register {
+                width: 90%;
+                padding: 0.75rem 1rem;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .info-line {
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+            .info-label {
+                white-space: normal;
+                width: fit-content;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="recruit-card">
+    <div class="hero-poster">
+        <picture>
+            <source media="(max-width: 640px)" srcset="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=750&h=400&fit=crop">
+            <source srcset="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1200&h=500&fit=crop" media="(min-width: 641px)">
+            <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=800&h=450&fit=crop"
+                 alt="活动招募主视觉：木兰花开·护她平安"
+                 style="width:100%; height:auto; display:block;"
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'poster-fallback\'><span>✨ 守护她力量 · 木兰花开 ✨<br>活动海报加载中</span></div>'">
+        </picture>
+    </div>
+
+    <div class="content-area">
+        <h1 class="event-title">“木兰花开·护她平安”校地联合中心轮值暨“巾帼智韵讲坛”</h1>
+
+        <div class="intro-section">
+            <div class="intro-text">
+                <p>🎉 <span class="highlight">「木兰花开·护她平安」</span> 特别招募现已开启！</p>
+                <p>✨ 校地联合中心轮值仪式 + 反诈宣传员/顾问聘任 + 巾帼智韵讲坛：“AI时代，慧眼识诈”，共筑平安校园。</p>
+                
+                <div class="info-row">
+                    <div class="info-line">
+                        <span class="info-label">📍 地点</span>
+                        <span class="info-value">“木兰花开·护她平安”校地联合中心(高校警务会客厅)</span>
+                    </div>
+                    <div class="info-line">
+                        <span class="info-label">📅 时间</span>
+                        <span class="info-value">2026年5月27日（周三）14:30—16:30</span>
+                    </div>
+                    <div class="info-line">
+                        <span class="info-label">👥 名额</span>
+                        <span class="info-value">限40人（先到先得）&nbsp;|&nbsp;🎁 前15名赠送定制礼包</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <span class="feature-emoji">📕</span>
+                    <div class="feature-title">反诈宣传员聘任</div>
+                    <small>颁发证书 · 代表发言</small>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-emoji">🤝</span>
+                    <div class="feature-title">反诈顾问聘任</div>
+                    <small>颁发聘书 · 权威致辞</small>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-emoji">🎤</span>
+                    <div class="feature-title">巾帼智韵讲坛</div>
+                    <small>“AI时代，慧眼识诈”</small>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-emoji">📸</span>
+                    <div class="feature-title">合影留念</div>
+                    <small>记录高光时刻</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-wrapper">
+            <button id="registerBtn" class="btn-register">
+                <span>📋 我要报名</span>
+                <span class="btn-icon">➡️</span>
+            </button>
+        </div>
+        <div class="footer-note">
+            🌸 席位有限，欢迎踊跃参与 🌸
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const registerBtn = document.getElementById('registerBtn');
+        if (!registerBtn) return;
+        
+        // 您的最新 Tally 表单链接
+        const TALLY_FORM_URL = 'https://tally.so/r/b56VA6';
+        
+        registerBtn.addEventListener('click', function(event) {
+            event.preventDefault();
+            // 在新窗口打开 Tally 报名表单
+            window.open(TALLY_FORM_URL, '_blank');
+        });
+    })();
+</script>
+</body>
+</html>
